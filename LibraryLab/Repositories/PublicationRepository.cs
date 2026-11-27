@@ -1,38 +1,15 @@
-﻿using LibraryLab.Entities;
-using LibraryLab.Entities.Enums;
+﻿using LibraryLab.Data;
+using LibraryLab.Entities;
 using LibraryLab.Interfaces;
+using Microsoft.EntityFrameworkCore;
+using Serilog;
 
 namespace LibraryLab.Repositories;
 
-public sealed class PublicationRepository : IPublicationRepository
+public sealed class PublicationRepository : CatalogRepository<Publication>, IPublicationRepository
 {
-    public IReadOnlyList<Publication> GetAll()
-    {
-        return Array.Empty<Publication>();
-    }
+    public PublicationRepository(DataContext context, ILogger logger) : base(context, logger) { }
 
-    public Publication? GetById(Guid id)
-    {
-        return null;
-    }
-
-    public void Create(Publication entity)
-    {
-        ArgumentNullException.ThrowIfNull(entity);
-    }
-
-    public void Update(Publication entity)
-    {
-        ArgumentNullException.ThrowIfNull(entity);
-    }
-
-    public void Delete(Guid id)
-    {
-        Validation.Identifier(id);
-    }
-
-    public Publication? FindByInventoryNumber(string inventoryNumber)
-    {
-        return null;
-    }
+    public Publication? FindByInventoryNumber(string inventoryNumber) => Execute("FindByInventoryNumber", inventoryNumber,
+        () => Context.Set<Publication>().AsNoTracking().SingleOrDefault(x => x.InventoryNumber == inventoryNumber));
 }

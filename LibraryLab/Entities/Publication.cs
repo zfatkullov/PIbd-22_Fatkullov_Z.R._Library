@@ -4,8 +4,12 @@ namespace LibraryLab.Entities;
 
 public sealed class Publication : Entity
 {
-    public string Title { get; private set; }
-    public string InventoryNumber { get; private set; }
+    private Publication() { }
+
+    [System.ComponentModel.DataAnnotations.Required]
+    public string Title { get; private set; } = null!;
+    [System.ComponentModel.DataAnnotations.Required]
+    public string InventoryNumber { get; private set; } = null!;
     public PublicationKind Kind { get; private set; }
     public Subject Subject { get; private set; }
 
