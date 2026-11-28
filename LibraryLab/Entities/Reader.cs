@@ -2,8 +2,12 @@
 
 public sealed class Reader : Entity
 {
-    public string FullName { get; private set; }
-    public string CardNumber { get; private set; }
+    private Reader() { }
+
+    [System.ComponentModel.DataAnnotations.Required]
+    public string FullName { get; private set; } = null!;
+    [System.ComponentModel.DataAnnotations.Required]
+    public string CardNumber { get; private set; } = null!;
     public DateTime CardExpiresOn { get; private set; }
 
     private Reader(string fullName, string cardNumber, DateTime cardExpiresOn, Guid? id) : base(id)

@@ -1,4 +1,5 @@
-﻿using Unity;
+﻿using LibraryLab.Reports;
+using Unity;
 
 namespace LibraryLab.Forms;
 
@@ -15,6 +16,15 @@ public partial class LibraryMainForm : Form
     public LibraryMainForm(IUnityContainer container) : this()
     {
         _container = container ?? throw new ArgumentNullException(nameof(container));
+        ReportsMenuItem.DropDownItems.Add("Справочники (Word)", null, (_, _) => OpenReport(ReportForm.ForCatalogs));
+        ReportsMenuItem.DropDownItems.Add("Выдачи и возвраты (Excel)", null, (_, _) => OpenReport(ReportForm.ForOperations));
+        ReportsMenuItem.DropDownItems.Add("Выдачи по видам изданий (PDF)", null, (_, _) => OpenReport(ReportForm.ForDistribution));
+    }
+
+    private void OpenReport(Func<LibraryReports, ReportForm> create)
+    {
+        using var form = create(_container.Resolve<LibraryReports>());
+        form.ShowDialog(this);
     }
 
     private void OpenForm<T>() where T : Form

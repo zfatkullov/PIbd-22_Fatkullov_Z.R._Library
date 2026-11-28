@@ -1,38 +1,17 @@
-﻿using LibraryLab.Entities;
+﻿using LibraryLab.Data;
+using LibraryLab.Entities;
 using LibraryLab.Entities.Enums;
 using LibraryLab.Interfaces;
+using Microsoft.EntityFrameworkCore;
+using Serilog;
 
 namespace LibraryLab.Repositories;
 
-public sealed class LibrarianRepository : ILibrarianRepository
+public sealed class LibrarianRepository : CatalogRepository<Librarian>, ILibrarianRepository
 {
-    public IReadOnlyList<Librarian> GetAll()
-    {
-        return Array.Empty<Librarian>();
-    }
+    public LibrarianRepository(DataContext context, ILogger logger) : base(context, logger) { }
 
-    public Librarian? GetById(Guid id)
-    {
-        return null;
-    }
-
-    public void Create(Librarian entity)
-    {
-        ArgumentNullException.ThrowIfNull(entity);
-    }
-
-    public void Update(Librarian entity)
-    {
-        ArgumentNullException.ThrowIfNull(entity);
-    }
-
-    public void Delete(Guid id)
-    {
-        Validation.Identifier(id);
-    }
-
-    public IReadOnlyList<Librarian> FindBySubject(Subject subject)
-    {
-        return Array.Empty<Librarian>();
-    }
+    public IReadOnlyList<Librarian> FindBySubject(Subject subject) => Execute("FindBySubject", subject,
+        () => (IReadOnlyList<Librarian>)Context.Librarians.AsNoTracking()
+            .Where(x => (x.AllowedSubjects & subject) == subject).ToList());
 }
