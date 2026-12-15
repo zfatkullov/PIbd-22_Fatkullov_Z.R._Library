@@ -428,3 +428,6 @@ FodyWeavers.xsd
 #*.lscache
 /LibraryLab/.DS_Store
 /LibraryLab/appsettings.json
+
+# Local application logs
+Logs/

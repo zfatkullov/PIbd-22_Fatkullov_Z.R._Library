@@ -1,38 +1,15 @@
-﻿using LibraryLab.Entities;
-using LibraryLab.Entities.Enums;
+﻿using LibraryLab.Data;
+using LibraryLab.Entities;
 using LibraryLab.Interfaces;
+using Microsoft.EntityFrameworkCore;
+using Serilog;
 
 namespace LibraryLab.Repositories;
 
-public sealed class ReaderRepository : IReaderRepository
+public sealed class ReaderRepository : CatalogRepository<Reader>, IReaderRepository
 {
-    public IReadOnlyList<Reader> GetAll()
-    {
-        return Array.Empty<Reader>();
-    }
+    public ReaderRepository(DataContext context, ILogger logger) : base(context, logger) { }
 
-    public Reader? GetById(Guid id)
-    {
-        return null;
-    }
-
-    public void Create(Reader entity)
-    {
-        ArgumentNullException.ThrowIfNull(entity);
-    }
-
-    public void Update(Reader entity)
-    {
-        ArgumentNullException.ThrowIfNull(entity);
-    }
-
-    public void Delete(Guid id)
-    {
-        Validation.Identifier(id);
-    }
-
-    public Reader? FindByCardNumber(string cardNumber)
-    {
-        return null;
-    }
+    public Reader? FindByCardNumber(string cardNumber) => Execute("FindByCardNumber", cardNumber,
+        () => Context.Set<Reader>().AsNoTracking().SingleOrDefault(x => x.CardNumber == cardNumber));
 }

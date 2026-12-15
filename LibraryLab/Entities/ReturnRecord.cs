@@ -2,6 +2,9 @@
 
 public sealed class ReturnRecord : Entity
 {
+    private ReturnRecord() { }
+
+    [System.ComponentModel.DataAnnotations.Schema.Column("LoanItemId")]
     public Guid LoanItemId { get; private set; }
     public DateTime ReturnedOn { get; private set; }
 
