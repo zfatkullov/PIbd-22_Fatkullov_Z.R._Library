@@ -2,6 +2,7 @@
 
 public abstract class Entity
 {
+    [System.ComponentModel.DataAnnotations.Key]
     public Guid Id { get; private set; }
 
     protected Entity(Guid? id = null)

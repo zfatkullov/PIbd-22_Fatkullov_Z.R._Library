@@ -4,7 +4,10 @@ namespace LibraryLab.Entities;
 
 public sealed class Librarian : Entity
 {
-    public string FullName { get; private set; }
+    private Librarian() { }
+
+    [System.ComponentModel.DataAnnotations.Required]
+    public string FullName { get; private set; } = null!;
     public Subject AllowedSubjects { get; private set; }
 
     private Librarian(string fullName, Subject allowedSubjects, Guid? id) : base(id)

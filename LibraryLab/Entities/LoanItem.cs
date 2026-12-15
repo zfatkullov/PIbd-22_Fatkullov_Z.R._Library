@@ -2,7 +2,11 @@
 
 public sealed class LoanItem : Entity
 {
+    private LoanItem() { }
+
+    [System.ComponentModel.DataAnnotations.Schema.Column("LoanId")]
     public Guid LoanId { get; private set; }
+    [System.ComponentModel.DataAnnotations.Schema.Column("PublicationId")]
     public Guid PublicationId { get; private set; }
 
     private LoanItem(Guid loanId, Guid publicationId)
