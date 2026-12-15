@@ -429,5 +429,7 @@ FodyWeavers.xsd
 /LibraryLab/.DS_Store
 /LibraryLab/appsettings.json
 
-# Local application logs
+# Local application logs and generated reports
 Logs/
+/GeneratedReports/
+.report-*.tmp
