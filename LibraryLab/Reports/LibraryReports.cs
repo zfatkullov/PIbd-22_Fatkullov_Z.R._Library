@@ -4,14 +4,6 @@ using Serilog;
 
 namespace LibraryLab.Reports;
 
-[Flags]
-public enum Catalogs
-{
-    Readers = 1,
-    Librarians = 2,
-    Publications = 4
-}
-
 public sealed class LibraryReports(
     IReaderRepository readers, ILibrarianRepository librarians, IPublicationRepository publications,
     ILoanRepository loans, ILoanItemRepository items, IReturnRecordRepository returns, ILogger logger)
